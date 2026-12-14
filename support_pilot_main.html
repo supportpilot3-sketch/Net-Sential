@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Pilot (NetSentinel) — Intelligent IT Support &amp; Operations Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-sky-500 selection:text-slate-950">
+
+  <!-- Top Navigation -->
+  <header class="bg-slate-900/90 backdrop-blur border-b border-slate-800 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-lg bg-sky-500/15 border border-sky-500/40 flex items-center justify-center">
+          <span class="h-3 w-3 rounded-full bg-sky-400 animate-pulse"></span>
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-white text-lg">Support Pilot</span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">
+            NetSentinel Core
+          </span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <a href="#overview" class="hover:text-sky-400 transition">Overview</a>
+        <a href="#telemetry" class="hover:text-sky-400 transition">Live Console</a>
+        <a href="#architecture" class="hover:text-sky-400 transition">3-Pillar Architecture</a>
+        <a href="#tech-stack" class="hover:text-sky-400 transition">Tech Stack &amp; QA</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="runHealthSweep()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 transition shadow-sm">
+          Run Telemetry Sweep
+        </button>
+        <a href="https://github.com/supportpilot3-sketch" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- Hero / Project Overview -->
+    <section id="overview" class="bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/50 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="max-w-3xl space-y-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-400 border border-sky-500/20 font-semibold">
+            CDT Maker Club Placement 2026
+          </span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700 font-medium">
+            Team 8 (Git &amp; Chill) • Lead: Md Robiul Islam
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Support Pilot — Intelligent IT Support &amp; Network Operations
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          An integrated IT operations and automated troubleshooting platform built to diagnose infrastructure issues,
+          automate support ticket routing, monitor real-time node health, and guide engineers with human-in-the-loop AI runbooks.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 shrink-0 text-xs">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+          <p class="text-slate-400">Uptime SLA</p>
+          <p class="text-lg font-extrabold text-emerald-400 mt-0.5">99.98%</p>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+          <p class="text-slate-400">Alert Precision</p>
+          <p class="text-lg font-extrabold text-sky-400 mt-0.5">98.5%</p>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+          <p class="text-slate-400">Security Standard</p>
+          <p class="text-lg font-extrabold text-indigo-400 mt-0.5">OWASP Top 10</p>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+          <p class="text-slate-400">Primary Role</p>
+          <p class="text-lg font-extrabold text-amber-400 mt-0.5">QA &amp; Sec Lead</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live KPI Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Monitored Nodes</p>
+        <div class="mt-2 flex items-baseline justify-between">
+          <p id="kpi-total-nodes" class="text-3xl font-extrabold text-white">6</p>
+          <span id="kpi-healthy-badge" class="text-xs font-medium text-emerald-400">4 Operational</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Avg Network Latency</p>
+        <div class="mt-2 flex items-baseline justify-between">
+          <p id="kpi-latency" class="text-3xl font-extrabold text-sky-400">24 ms</p>
+          <span class="text-xs font-medium text-slate-400">Threshold &lt; 80 ms</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Active Incidents</p>
+        <div class="mt-2 flex items-baseline justify-between">
+          <p id="kpi-incidents" class="text-3xl font-extrabold text-amber-400">2</p>
+          <span class="text-xs font-medium text-slate-400">Auto-Grouped</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Packet Loss Rate</p>
+        <div class="mt-2 flex items-baseline justify-between">
+          <p id="kpi-packet-loss" class="text-3xl font-extrabold text-emerald-400">0.04%</p>
+          <span class="text-xs font-medium text-emerald-400">Within SLA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Telemetry & AI Runbook Console -->
+    <section id="telemetry" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Left 2 Cols: Nodes Table -->
+      <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+        <div class="p-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-white">NetSentinel Live Telemetry &amp; AssetSphere Sync</h2>
+            <p class="text-xs text-slate-400">Click any node or run a telemetry sweep to evaluate live SLA thresholds</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="status-filter" onchange="renderNodes()" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 rounded-lg px-3 py-1.5">
+              <option value="ALL">All Statuses</option>
+              <option value="OPERATIONAL">Operational</option>
+              <option value="DEGRADED">Degraded</option>
+              <option value="CRITICAL">Critical</option>
+            </select>
+            <button onclick="openNewDeviceModal()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              + Add Node
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400 bg-slate-950/50">
+                <th class="py-3 px-4">Node / Asset Tag</th>
+                <th class="py-3 px-4">IPv4 Address</th>
+                <th class="py-3 px-4">Latency</th>
+                <th class="py-3 px-4">CPU Load</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Diagnostics</th>
+              </tr>
+            </thead>
+            <tbody id="nodes-table-body" class="divide-y divide-slate-800/80 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right Col: AegisDesk Ticket Queue & AI Runbook -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-5">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-bold text-white">AegisDesk Ticket Queue</h2>
+            <button onclick="createTicketFromModal()" class="text-[11px] font-semibold px-2.5 py-1 rounded bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 transition">
+              + Log Ticket
+            </button>
+          </div>
+          <div id="incident-list" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-slate-950 border border-sky-500/30 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">AI Diagnostic Runbook</span>
+            <span class="text-[10px] text-slate-400 border border-slate-800 px-1.5 py-0.5 rounded">Advisory Mode</span>
+          </div>
+          <p id="ai-diagnosis-title" class="text-xs font-semibold text-white mb-1">Select a ticket or node to inspect runbook</p>
+          <p id="ai-diagnosis-body" class="text-xs text-slate-400 leading-relaxed">
+            Support Pilot correlates real-time ping/CPU anomalies with AssetSphere inventory records to surface step-by-step remediation runbooks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three-Pillar Architecture -->
+    <section id="architecture" class="space-y-4">
+      <div>
+        <h2 class="text-xl font-bold text-white">Three-Pillar Ecosystem Architecture</h2>
+        <p class="text-xs text-slate-400">Modular separation of telemetry, hardware asset tracking, and automated support workflows</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-2">
+          <span class="inline-block px-2.5 py-0.5 text-[11px] font-semibold rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">Pillar 01</span>
+          <h3 class="text-base font-bold text-white">NetSentinel Telemetry</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Continuous health polling for latency, CPU saturation, and packet loss with consecutive-failure suppression to prevent transient alert fatigue.
+          </p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-2">
+          <span class="inline-block px-2.5 py-0.5 text-[11px] font-semibold rounded bg-teal-500/10 text-teal-300 border border-teal-500/20">Pillar 02</span>
+          <h3 class="text-base font-bold text-white">AssetSphere Inventory</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Centralised IT asset registry mapping every monitored IP endpoint to hardware serial tags, owner roles, and lifecycle status.
+          </p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-2">
+          <span class="inline-block px-2.5 py-0.5 text-[11px] font-semibold rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Pillar 03</span>
+          <h3 class="text-base font-bold text-white">AegisDesk &amp; AI Runbooks</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Automated ticket categorisation, priority escalation, and standardised diagnostic runbooks with resolution logging.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Stack & Security -->
+    <section id="tech-stack" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-2">
+        <h2 class="text-base font-bold text-white">Engineering Stack &amp; QA Verification</h2>
+        <p class="text-xs text-slate-400 max-w-2xl leading-relaxed">
+          Engineered with modular REST APIs, automated functional and end-to-end test suites, and OWASP Top 10 input validation and role-based access controls.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-medium">
+        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-sky-400">Python &amp; FastAPI</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-teal-300">React &amp; Tailwind CSS</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-indigo-300">SQL / MongoDB</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-amber-300">PyTest / Selenium / Postman</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-emerald-400">OWASP &amp; GitHub Actions</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Add Node Modal -->
+  <div id="node-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <h3 class="text-lg font-bold text-white">Register Infrastructure Node</h3>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Hostname</label>
+          <input id="new-node-name" type="text" placeholder="e.g., edge-gateway-03" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">IPv4 Address</label>
+          <input id="new-node-ip" type="text" placeholder="e.g., 10.24.8.19" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 mono" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">AssetSphere Tag</label>
+          <input id="new-node-asset" type="text" placeholder="e.g., AST-1035" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 mono" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeNewDeviceModal()" class="px-4 py-2 text-xs font-medium rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">Cancel</button>
+        <button onclick="addNewNode()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-sky-500 text-slate-950 hover:bg-sky-400">Save Node</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+    Support Pilot (NetSentinel) • Designed &amp; Engineered by Md Robiul Islam • Team 8 – Git &amp; Chill (CDT Maker Club Placement 2026)
+  </footer>
+
+  <script>
+    let nodes = [
+      { id: 1, name: "core-switch-01", asset: "AST-1001", ip: "10.0.1.1", latency: 12, cpu: 34, status: "OPERATIONAL" },
+      { id: 2, name: "auth-api-prod", asset: "AST-1004", ip: "10.0.2.14", latency: 28, cpu: 52, status: "OPERATIONAL" },
+      { id: 3, name: "db-cluster-primary", asset: "AST-1009", ip: "10.0.3.10", latency: 118, cpu: 79, status: "DEGRADED" },
+      { id: 4, name: "telemetry-worker-02", asset: "AST-1012", ip: "10.0.4.22", latency: 19, cpu: 41, status: "OPERATIONAL" },
+      { id: 5, name: "backup-vault-nas", asset: "AST-1018", ip: "10.0.5.50", latency: 215, cpu: 92, status: "CRITICAL" },
+      { id: 6, name: "web-portal-edge", asset: "AST-1021", ip: "10.0.1.88", latency: 16, cpu: 29, status: "OPERATIONAL" }
+    ];
+
+    let incidents = [
+      {
+        id: "INC-409",
+        node: "backup-vault-nas",
+        severity: "CRITICAL",
+        state: "Investigating",
+        summary: "CPU 92% & 215ms latency across 3 consecutive polls",
+        runbook: "1. Inspect scheduled snapshot job queue on AST-1018. 2. Throttle I/O bandwidth cap to 70% during peak hours. 3. Verify SMB/NFS socket pool saturation."
+      },
+      {
+        id: "INC-408",
+        node: "db-cluster-primary",
+        severity: "DEGRADED",
+        state: "Open",
+        summary: "Query latency spike (118ms > 80ms SLA threshold)",
+        runbook: "1. Inspect active connection pool locks in PostgreSQL. 2. Review slow query log for unindexed telemetry writes. 3. Confirm read-replica sync lag."
+      }
+    ];
+
+    function badgeClass(status) {
+      if (status === "OPERATIONAL") return "bg-emerald-500/10 text-emerald-400 border-emerald-500/30";
+      if (status === "DEGRADED") return "bg-amber-500/10 text-amber-400 border-amber-500/30";
+      return "bg-rose-500/10 text-rose-400 border-rose-500/30";
+    }
+
+    function renderNodes() {
+      const filter = document.getElementById("status-filter").value;
+      const tbody = document.getElementById("nodes-table-body");
+      const filtered = filter === "ALL" ? nodes : nodes.filter(n => n.status === filter);
+
+      tbody.innerHTML = filtered.map(node => `
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-3.5 px-4">
+            <div class="font-semibold text-white">${node.name}</div>
+            <div class="text-[11px] mono text-slate-400">${node.asset}</div>
+          </td>
+          <td class="py-3.5 px-4 mono text-xs text-slate-300">${node.ip}</td>
+          <td class="py-3.5 px-4 mono text-xs ${node.latency > 80 ? 'text-amber-400 font-semibold' : 'text-slate-300'}">${node.latency} ms</td>
+          <td class="py-3.5 px-4 mono text-xs ${node.cpu > 85 ? 'text-rose-400 font-semibold' : 'text-slate-300'}">${node.cpu}%</td>
+          <td class="py-3.5 px-4">
+            <span class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full border ${badgeClass(node.status)}">${node.status}</span>
+          </td>
+          <td class="py-3.5 px-4 text-right">
+            <button onclick="diagnoseNode(${node.id})" class="text-xs font-medium text-sky-400 hover:text-sky-300">Inspect</button>
+          </td>
+        </tr>
+      `).join("");
+
+      const operationalCount = nodes.filter(n => n.status === "OPERATIONAL").length;
+      const avgLat = Math.round(nodes.reduce((acc, n) => acc + n.latency, 0) / nodes.length);
+      document.getElementById("kpi-total-nodes").textContent = nodes.length;
+      document.getElementById("kpi-healthy-badge").textContent = `${operationalCount} Operational`;
+      document.getElementById("kpi-latency").textContent = `${avgLat} ms`;
+      document.getElementById("kpi-incidents").textContent = incidents.filter(i => i.state !== "Resolved").length;
+    }
+
+    function renderIncidents() {
+      const container = document.getElementById("incident-list");
+      container.innerHTML = incidents.map(inc => `
+        <div onclick="selectIncident('${inc.id}')" class="cursor-pointer bg-slate-950/90 hover:bg-slate-800/60 border border-slate-800 rounded-xl p-3.5 transition">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="mono font-bold text-indigo-300">${inc.id} • ${inc.node}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-semibold border ${badgeClass(inc.severity)}">${inc.state}</span>
+          </div>
+          <p class="text-xs text-slate-300">${inc.summary}</p>
+        </div>
+      `).join("");
+    }
+
+    function selectIncident(id) {
+      const inc = incidents.find(i => i.id === id);
+      if (!inc) return;
+      document.getElementById("ai-diagnosis-title").textContent = `Runbook for ${inc.id} (${inc.node})`;
+      document.getElementById("ai-diagnosis-body").textContent = inc.runbook;
+    }
+
+    function diagnoseNode(id) {
+      const node = nodes.find(n => n.id === id);
+      if (!node) return;
+      document.getElementById("ai-diagnosis-title").textContent = `Node Telemetry: ${node.name} (${node.asset})`;
+      document.getElementById("ai-diagnosis-body").textContent =
+        node.status === "OPERATIONAL"
+          ? `All ping, latency (${node.latency}ms), and CPU (${node.cpu}%) telemetry metrics are within configured SLA thresholds. No remediation needed.`
+          : `Exception detected on ${node.ip}: latency=${node.latency}ms, CPU=${node.cpu}%. Recommended action: verify service daemon health and check AegisDesk queue.`;
+    }
+
+    function runHealthSweep() {
+      nodes = nodes.map(node => {
+        const deltaLat = Math.floor(Math.random() * 21) - 10;
+        const deltaCpu = Math.floor(Math.random() * 13) - 6;
+        const newLat = Math.max(8, node.latency + deltaLat);
+        const newCpu = Math.min(99, Math.max(10, node.cpu + deltaCpu));
+        let status = "OPERATIONAL";
+        if (newCpu >= 85 || newLat >= 160) status = "CRITICAL";
+        else if (newLat >= 80) status = "DEGRADED";
+        return { ...node, latency: newLat, cpu: newCpu, status };
+      });
+      renderNodes();
+    }
+
+    function createTicketFromModal() {
+      const nextNum = 410 + incidents.length;
+      incidents.unshift({
+        id: `INC-${nextNum}`,
+        node: "web-portal-edge",
+        severity: "DEGRADED",
+        state: "Open",
+        summary: "Manual diagnostic check triggered from Support Pilot console",
+        runbook: "1. Verify TLS certificate expiry and reverse-proxy health. 2. Run smoke test against /api/v1/health endpoint."
+      });
+      renderIncidents();
+      renderNodes();
+    }
+
+    function openNewDeviceModal() {
+      document.getElementById("node-modal").classList.remove("hidden");
+      document.getElementById("node-modal").classList.add("flex");
+    }
+
+    function closeNewDeviceModal() {
+      document.getElementById("node-modal").classList.add("hidden");
+      document.getElementById("node-modal").classList.remove("flex");
+    }
+
+    function addNewNode() {
+      const name = document.getElementById("new-node-name").value.trim() || `edge-node-0${nodes.length + 1}`;
+      const ip = document.getElementById("new-node-ip").value.trim() || `10.0.6.${10 + nodes.length}`;
+      const asset = document.getElementById("new-node-asset").value.trim() || `AST-10${20 + nodes.length}`;
+      nodes.push({ id: Date.now(), name, asset, ip, latency: 18, cpu: 26, status: "OPERATIONAL" });
+      closeNewDeviceModal();
+      renderNodes();
+    }
+
+    renderNodes();
+    renderIncidents();
+  </script>
+</body>
+</html>
